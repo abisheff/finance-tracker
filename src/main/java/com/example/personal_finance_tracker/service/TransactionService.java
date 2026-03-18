@@ -62,4 +62,20 @@ public class TransactionService {
                 .category(t.getCategory())
                 .build();
     }
+    
+    public TransactionResponse put(String username, Long transactionId, TransactionRequest request){
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new NotFoundException("User not found"));
+        Transaction transaction = transactionRepository.findByIdAndUserId(transactionId, user.getId())
+                .orElseThrow(() -> new NotFoundException("Transaction not found"));
+        
+        transaction.setCategory(request.getCategory());
+        transaction.setType(request.getType());
+        transaction.setAmount(request.getAmount());
+        transaction.setDescription(request.getDescription());
+        transaction.setTransactionDate(request.getTransactionDate());
+
+        Transaction saved = transactionRepository.save(transaction);
+        return toResponse(saved);
+    }
 }

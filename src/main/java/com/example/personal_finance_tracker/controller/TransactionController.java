@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import com.example.personal_finance_tracker.dto.request.TransactionRequest;
 import com.example.personal_finance_tracker.dto.response.TransactionResponse;
 import com.example.personal_finance_tracker.service.TransactionService;
+import com.example.personal_finance_tracker.dto.request.TransactionRequest;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -42,5 +43,15 @@ public class TransactionController {
             @PathVariable Long transactionId
     ) {
         transactionService.delete(userDetails.getUsername(), transactionId);
+    }
+
+    @PutMapping("/me/{transactionId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public TransactionResponse put(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Long transactionId,
+            @Valid @RequestBody TransactionRequest request
+    ){
+        return transactionService.put(userDetails.getUsername(), transactionId, request)
     }
 }
